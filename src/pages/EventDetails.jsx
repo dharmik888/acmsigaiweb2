@@ -1,6 +1,6 @@
 // src/pages/EventDetails.jsx
-import React from "react";
-import { useParams, Link, useNavigate } from "react-router-dom";
+import React, { useState, useEffect } from "react";
+import { useParams, Link, useNavigate, useSearchParams } from "react-router-dom";
 import { eventsData } from "../data/eventsData";
 
 const TYPE_COLORS = {
@@ -16,6 +16,7 @@ const TYPE_COLORS = {
 export default function EventDetails() {
   const { eventId } = useParams();
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
 
   // Robust lookup supporting id, index, slug, or title
   const event = eventsData.find((e, index) => {
@@ -42,13 +43,31 @@ export default function EventDetails() {
     );
   }
 
+  // Year the user was viewing on the Events page (falls back to the event's own year)
+  const backYear = searchParams.get("year") || event.academicYear;
+
   const headerBg = TYPE_COLORS[event.type] || "bg-retroSky";
+
+  // Cover image + gallery, de-duplicated, cover first
+  const allImages = [
+    ...new Set([event.image, ...(event.gallery ?? [])].filter(Boolean)),
+  ];
+
+  const [failedImages, setFailedImages] = useState(() => new Set());
+
+  useEffect(() => {
+    setFailedImages(new Set());
+  }, [eventId]);
+
+  const visibleImages = allImages.filter((img) => !failedImages.has(img));
 
   return (
     <div className="max-w-7xl mx-auto space-y-8 pb-20 pt-4 px-4 sm:px-6 lg:px-8">
       <div className="flex items-center justify-between">
         <button
-          onClick={() => navigate(-1)}
+          onClick={() =>
+            navigate(`/events?year=${encodeURIComponent(backYear)}`)
+          }
           className="bg-white hover:bg-slate-100 text-black font-mono text-xs font-black px-4 py-2 rounded-xl border-3 border-black shadow-brutal-sm btn-brutal-press flex items-center gap-2"
         >
           <span>←</span>
@@ -79,28 +98,36 @@ export default function EventDetails() {
         </div>
 
         <div className="p-6 sm:p-10 bg-white space-y-10">
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
-            {event.image && (
-              <div className="md:col-span-5 border-3 border-black rounded-2xl overflow-hidden bg-white shadow-brutal flex justify-center items-center">
-                <img
-                  src={event.image}
-                  alt={event.title}
-                  className="w-full h-auto object-contain"
-                />
-              </div>
-            )}
-
-            <div
-              className={`${event.image ? "md:col-span-7" : "md:col-span-12"} space-y-4`}
-            >
-              <div className="inline-block font-black text-xs md:text-sm uppercase tracking-widest bg-retroYellow text-black border-3 border-black px-4 py-2 shadow-brutal-sm mb-2">
-                OVERVIEW
-              </div>
-              <p className="text-base font-bold text-black/80 leading-relaxed whitespace-pre-wrap">
-                {event.description || event.shortDescription}
-              </p>
+          <div className="space-y-4">
+            <div className="inline-block font-black text-xs md:text-sm uppercase tracking-widest bg-retroYellow text-black border-3 border-black px-4 py-2 shadow-brutal-sm mb-2">
+              OVERVIEW
             </div>
+            <p className="text-base font-bold text-black/80 leading-relaxed whitespace-pre-wrap">
+              {event.description || event.shortDescription}
+            </p>
           </div>
+
+          {visibleImages.length > 0 && (
+            <section className="space-y-6">
+              <div className="inline-block font-black text-xs md:text-sm uppercase tracking-widest bg-retroCitrus text-black border-3 border-black px-4 py-2 shadow-brutal-sm">
+                EVENT GALLERY
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                {visibleImages.map((image, index) => (
+                  <img
+                    key={image}
+                    src={image}
+                    alt={`${event.title} photo ${index + 1}`}
+                    loading="lazy"
+                    onError={() =>
+                      setFailedImages((prev) => new Set(prev).add(image))
+                    }
+                    className="w-full aspect-[4/3] object-cover border-3 border-black rounded-2xl shadow-brutal-sm"
+                  />
+                ))}
+              </div>
+            </section>
+          )}
 
           <div className="pt-8 border-t-3 border-black space-y-12">
             <div>

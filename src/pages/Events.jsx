@@ -1,5 +1,5 @@
 import React, { useState, useMemo, useEffect, useRef } from "react";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import { eventsData } from "../data/eventsData";
 import { SectionHeader } from "../components/ui/SectionHeader";
 import SemesterChapter from "../components/ui/SemesterIllustration";
@@ -112,7 +112,7 @@ const BuildingIcon = () => (
   </svg>
 );
 
-function EventCard({ event, index, isActive }) {
+function EventCard({ event, index, isActive, selectedAcademicYear }) {
   const cardRef = useRef(null);
 
   const { scrollYProgress } = useScroll({
@@ -210,7 +210,7 @@ function EventCard({ event, index, isActive }) {
 
           <div className="p-3 border-t-[1.5px] border-black bg-white flex justify-end items-center">
             <Link
-              to={`/events/${event.eventId}`}
+              to={`/events/${event.eventId}?year=${encodeURIComponent(selectedAcademicYear)}`}
               className="bg-retroSky text-black font-semibold text-xs uppercase px-5 py-2 rounded-lg border-[1.5px] border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-none transition-all flex items-center gap-2 group/btn"
             >
               <span>Details</span>
@@ -225,8 +225,13 @@ function EventCard({ event, index, isActive }) {
   );
 }
 
-function FeaturedEventCard({ event, index, isActive }) {
+function FeaturedEventCard({ event, index, isActive, selectedAcademicYear }) {
   const cardRef = useRef(null);
+  const [imgError, setImgError] = useState(false);
+
+  useEffect(() => {
+    setImgError(false);
+  }, [event.image]);
 
   const { scrollYProgress } = useScroll({
     target: cardRef,
@@ -259,11 +264,12 @@ function FeaturedEventCard({ event, index, isActive }) {
           <div className="relative z-10 grid grid-cols-1 md:grid-cols-12 gap-0 items-stretch">
             {/* LEFT: Event Image Container (Light retro background, uncropped natural proportions) */}
             <div className="md:col-span-7 lg:col-span-7 bg-[#f8fafc] border-b-[3px] md:border-b-0 md:border-r-[3px] border-black flex items-center justify-center p-4 sm:p-6 md:p-8 relative group/img">
-              {event.image ? (
+              {event.image && !imgError ? (
                 <div className="w-full flex items-center justify-center">
                   <img
                     src={event.image}
                     alt={event.title}
+                    onError={() => setImgError(true)}
                     className="w-auto h-auto max-w-full max-h-[380px] md:max-h-[440px] object-contain rounded-xl border-2 border-black/80 shadow-[3px_3px_0px_0px_rgba(0,0,0,0.8)] transition-transform duration-300 group-hover/img:scale-[1.01]"
                   />
                 </div>
@@ -291,7 +297,7 @@ function FeaturedEventCard({ event, index, isActive }) {
               {/* Details Action Button */}
               <div className="pt-6 mt-auto w-full flex justify-start">
                 <Link
-                  to={`/events/${event.eventId}`}
+                  to={`/events/${event.eventId}?year=${encodeURIComponent(selectedAcademicYear)}`}
                   className="bg-retroSky text-black font-semibold text-xs uppercase px-5 py-2.5 rounded-lg border-[1.5px] border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-none transition-all flex items-center gap-2 group/btn"
                 >
                   <span>Details</span>
@@ -383,11 +389,10 @@ function MonthMarker({ month, isActive }) {
       {/* Timeline Marker Node for MONTH */}
       <div className="absolute top-1.5 -left-[44px] md:-left-[68px] lg:-left-[84px] z-10 flex items-center justify-center w-6 h-6 pointer-events-none">
         <motion.div
-          className={`rounded-full transition-all duration-300 ${
-            isActive
-              ? "w-2.5 h-2.5 border-[2px] border-black bg-retroOrange shadow-[1.5px_1.5px_0px_0px_rgba(0,0,0,1)] scale-125"
-              : "w-1.5 h-1.5 border-[1.5px] border-black/30 bg-white"
-          }`}
+          className={`rounded-full transition-all duration-300 ${isActive
+            ? "w-2.5 h-2.5 border-[2px] border-black bg-retroOrange shadow-[1.5px_1.5px_0px_0px_rgba(0,0,0,1)] scale-125"
+            : "w-1.5 h-1.5 border-[1.5px] border-black/30 bg-white"
+            }`}
         />
       </div>
 
@@ -400,11 +405,10 @@ function MonthMarker({ month, isActive }) {
         transition={{ duration: 0.3 }}
       >
         <div
-          className={`text-[11px] font-bold px-3 py-1 border-[1.5px] border-black rounded-md uppercase tracking-widest transition-all duration-300 ${
-            isActive
-              ? "bg-white text-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] -rotate-1"
-              : "bg-white text-black/50 border-black/20 shadow-none"
-          }`}
+          className={`text-[11px] font-bold px-3 py-1 border-[1.5px] border-black rounded-md uppercase tracking-widest transition-all duration-300 ${isActive
+            ? "bg-white text-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] -rotate-1"
+            : "bg-white text-black/50 border-black/20 shadow-none"
+            }`}
         >
           {month}
         </div>
@@ -416,11 +420,15 @@ function MonthMarker({ month, isActive }) {
 const ACADEMIC_YEARS = [
   { label: "2026-27", value: "2026-27" },
   { label: "2025-26", value: "2025-26" },
-  { label: "2024-25", value: "2024-25" },
 ];
 
 export default function Events() {
-  const [selectedAcademicYear, setSelectedAcademicYear] = useState("2026-27");
+  const [searchParams, setSearchParams] = useSearchParams();
+  const selectedAcademicYear = searchParams.get("year") || "2026-27";
+
+  const handleYearChange = (year) => {
+    setSearchParams({ year }, { replace: true });
+  };
 
   const filteredEvents = useMemo(() => {
     if (selectedAcademicYear === "ALL") {
@@ -589,7 +597,7 @@ export default function Events() {
 
           const dist = Math.sqrt(
             Math.pow(cardCenterY - centerY, 2) +
-              Math.pow(cardCenterX - centerX, 2),
+            Math.pow(cardCenterX - centerX, 2),
           );
 
           if (dist < minDistance) {
@@ -640,12 +648,11 @@ export default function Events() {
               return (
                 <button
                   key={ay.value}
-                  onClick={() => setSelectedAcademicYear(ay.value)}
-                  className={`px-4 sm:px-5 py-2 text-xs sm:text-sm font-black uppercase tracking-wider rounded-xl border-[2px] border-black transition-all duration-200 cursor-pointer ${
-                    isSelected
-                      ? "bg-retroOrange text-black shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] -translate-x-[1px] -translate-y-[1px]"
-                      : "bg-[#fdfbf7] text-black/70 hover:text-black hover:bg-black/5 shadow-[1.5px_1.5px_0px_0px_rgba(0,0,0,0.3)] hover:shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] hover:-translate-y-[0.5px]"
-                  }`}
+                  onClick={() => handleYearChange(ay.value)}
+                  className={`px-4 sm:px-5 py-2 text-xs sm:text-sm font-black uppercase tracking-wider rounded-xl border-[2px] border-black transition-all duration-200 cursor-pointer ${isSelected
+                    ? "bg-retroOrange text-black shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] -translate-x-[1px] -translate-y-[1px]"
+                    : "bg-[#fdfbf7] text-black/70 hover:text-black hover:bg-black/5 shadow-[1.5px_1.5px_0px_0px_rgba(0,0,0,0.3)] hover:shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] hover:-translate-y-[0.5px]"
+                    }`}
                 >
                   {ay.label}
                 </button>
@@ -716,6 +723,7 @@ export default function Events() {
                                         isActive={
                                           activeCardId === String(event.eventId)
                                         }
+                                        selectedAcademicYear={selectedAcademicYear}
                                       />
                                     ) : (
                                       <EventCard
@@ -725,6 +733,7 @@ export default function Events() {
                                         isActive={
                                           activeCardId === String(event.eventId)
                                         }
+                                        selectedAcademicYear={selectedAcademicYear}
                                       />
                                     ),
                                   )}
