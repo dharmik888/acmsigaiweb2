@@ -132,7 +132,7 @@ function TeamCard({ member, isActive, columnIndex = 0, featured = false }) {
       style={{ y: yPos, opacity }}
       initial={{ opacity: 0, y: 60, scale: 0.92 }}
       whileInView={{ opacity: 1, y: 0, scale: 1 }}
-      viewport={{ once: true, amount: 0.25 }}
+      viewport={{ once: true, amount: 0.15 }}
       transition={{
         duration: 0.6,
         delay: columnIndex * 0.15,
@@ -154,7 +154,7 @@ function TeamCard({ member, isActive, columnIndex = 0, featured = false }) {
         <motion.div
           initial={{ opacity: 0, scale: 0.7 }}
           whileInView={{ opacity: 1, scale: 1 }}
-          viewport={{ once: true, amount: 0.25 }}
+          viewport={{ once: true, amount: 0.15 }}
           transition={{
             duration: 0.4,
             delay: columnIndex * 0.15 + 0.25,
@@ -193,7 +193,7 @@ function TeamCard({ member, isActive, columnIndex = 0, featured = false }) {
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.25 }}
+        viewport={{ once: true, amount: 0.15 }}
         transition={{
           duration: 0.5,
           delay: columnIndex * 0.15 + 0.35,
@@ -271,7 +271,7 @@ function HoverTeamCard({ member, columnIndex = 0 }) {
       style={{ y: yPos, opacity }}
       initial={{ opacity: 0, y: 60, scale: 0.92 }}
       whileInView={{ opacity: 1, y: 0, scale: 1 }}
-      viewport={{ once: true, amount: 0.25 }}
+      viewport={{ once: true, amount: 0.15 }}
       transition={{
         duration: 0.6,
         delay: (columnIndex % 3) * 0.15,
@@ -290,8 +290,8 @@ function HoverTeamCard({ member, columnIndex = 0 }) {
             className="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-110"
           />
 
-          {/* Hover Overlay */}
-          <div className="absolute inset-0 bg-black/80 backdrop-blur-[2px] flex flex-col justify-end p-5 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+          {/* Hover Overlay on Desktop / Always-Visible Info Bar on Touch Mobile & Tablet */}
+          <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/75 to-transparent lg:bg-black/80 lg:backdrop-blur-[2px] flex flex-col justify-end p-4 sm:p-5 opacity-100 lg:opacity-0 lg:group-hover:opacity-100 transition-opacity duration-300">
             <h3 className="font-black uppercase tracking-tight text-white text-xl sm:text-2xl mb-2 drop-shadow-md">
               {member.name}
             </h3>
@@ -408,13 +408,13 @@ export default function Team() {
             className="w-full h-auto object-cover object-center filter grayscale group-hover:grayscale-0 transition-all duration-700"
           />
 
-          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent flex items-end p-6">
+          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent flex items-end p-4 sm:p-6">
             <div className="text-white space-y-1">
               <span className="bg-retroOrange text-black font-black text-[10px] sm:text-xs uppercase px-3 py-1 rounded-full border-2 border-black shadow-sm">
                 2026-27
               </span>
 
-              <h2 className="text-xl sm:text-3xl font-black uppercase tracking-tight text-white drop-shadow-md">
+              <h2 className="text-lg sm:text-3xl font-black uppercase tracking-tight text-white drop-shadow-md">
                 TCET ACM SIGAI Core Team
               </h2>
             </div>

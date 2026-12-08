@@ -15,7 +15,6 @@ import ScrollToTop from "./components/ScrollToTop.jsx";
 import "./index.css";
 
 import { CustomCursor } from "./components/ui/CustomCursor";
-import { PeekingRobot } from "./components/ui/PeekingRobot";
 import Preloader from "./components/ui/Preloader";
 
 export default function App() {
@@ -30,7 +29,7 @@ export default function App() {
         <Navbar />
         <ScrollToTop />
 
-        <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <main className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-8">
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/events" element={<Events />} />
@@ -42,7 +41,6 @@ export default function App() {
           </Routes>
         </main>
 
-        <PeekingRobot />
         <Footer />
       </div>
     </Router>

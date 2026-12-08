@@ -111,7 +111,7 @@ export default function Blogs() {
         </button>
 
         {/* Article Container */}
-        <article className="bg-white border-3 border-black rounded-3xl overflow-hidden shadow-brutal-lg p-6 sm:p-10">
+        <article className="bg-white border-3 border-black rounded-3xl overflow-hidden shadow-brutal-lg p-5 sm:p-10">
           {/* Header Grid: Image and Heading side-by-side */}
           <div className="grid grid-cols-1 md:grid-cols-12 gap-6 sm:gap-8 items-stretch mb-8 pb-8 border-b-3 border-black">
             {/* Title & Metadata Column */}
@@ -189,7 +189,7 @@ export default function Blogs() {
 
           {/* Body Content */}
           <div
-            className="prose max-w-none text-black font-medium text-sm sm:text-base leading-relaxed space-y-4"
+            className="prose max-w-none overflow-x-auto text-black font-medium text-sm sm:text-base leading-relaxed space-y-4"
             dangerouslySetInnerHTML={{ __html: activeBlog.content }}
           />
         </article>
@@ -253,7 +253,7 @@ export default function Blogs() {
                 </p>
               </div>
 
-              <div className="flex items-center justify-between pt-4 border-t-2 border-black/20">
+              <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t-2 border-black/20">
                 <span className="text-xs font-black uppercase text-black">
                   By {activeHeroBlog.author}
                 </span>
@@ -363,7 +363,7 @@ export default function Blogs() {
 
       {/* 4. ARTICLES GRID */}
       <section>
-        <div className="flex justify-between items-center mb-5 pb-2 border-b-3 border-black">
+        <div className="flex flex-wrap justify-between items-center gap-2 mb-5 pb-2 border-b-3 border-black">
           <h2 className="font-black text-sm sm:text-base uppercase tracking-wider bg-retroYellow text-black px-3 py-1 rounded-lg border-2 border-black shadow-brutal-sm">
             {selectedCategory === "ALL" ? "All Articles" : selectedCategory}
           </h2>

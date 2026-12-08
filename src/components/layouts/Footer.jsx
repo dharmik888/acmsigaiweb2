@@ -22,7 +22,7 @@ export default function Footer() {
         </div>
 
         {/* Bottom 4-Column Grid - Neo Brutalist */}
-        <div className="bg-[#FAF7F2] border-3 border-black rounded-3xl p-8 sm:p-10 shadow-brutal grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
+        <div className="bg-[#FAF7F2] border-3 border-black rounded-3xl p-6 sm:p-10 shadow-brutal grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-10">
           {/* Column 1: About */}
           <div className="space-y-4">
             <h3 className="text-black font-black uppercase text-xl tracking-tight">
@@ -105,7 +105,7 @@ export default function Footer() {
               Follow Us
             </h3>
             <div className="w-12 h-1.5 bg-retroLime border-2 border-black rounded-full shadow-brutal-sm"></div>
-            <div className="flex gap-3 mt-4">
+            <div className="flex flex-wrap gap-3 mt-4">
               <a
                 href="https://www.instagram.com/tcet_acm.sigai?igsh=aHI0aXh4emQ4dmNp"
                 target="_blank"

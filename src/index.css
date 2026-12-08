@@ -232,7 +232,7 @@
 html,
 body {
   min-height: 100vh;
-  overflow-x: hidden;
+  overflow-x: clip;
   background-color: #0D47A1;
   color: #ffffff;
 }
@@ -278,6 +278,21 @@ body {
   animation: borderRun 1.8s linear infinite;
 }
 
+/* Mobile performance & decorative animation cleanup */
+@media (max-width: 767px) {
+  .animate-robot-peek,
+  .animate-bounce-slow,
+  .animate-float-sideways {
+    animation: none;
+  }
+
+  .hover-brutal-lift:hover,
+  .hover-sticker-wobble:hover,
+  .hover-sticker-pop:hover {
+    transform: none;
+  }
+}
+
 /* Accessibility */
 @media (prefers-reduced-motion: reduce) {
   .reveal {
@@ -291,7 +306,10 @@ body {
   .animate-bounce-slow,
   .animate-float-sideways,
   .animate-robot-peek,
-  .animate-stamp {
+  .animate-stamp,
+  .animate-spin-slow,
+  .splash-active,
+  .splash-inactive {
     animation: none !important;
   }
 }
@@ -418,7 +436,7 @@ body {
 /* Hide browser scrollbar entirely while keeping scroll functionality */
 html,
 body {
-  overflow-x: hidden;
+  overflow-x: clip;
 
   /* For Chrome, Safari, and Opera */
   ::-webkit-scrollbar {

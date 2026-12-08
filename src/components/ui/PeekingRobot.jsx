@@ -37,13 +37,27 @@ const PROMPTS = [
 ];
 
 export const PeekingRobot = () => {
+  const [isVisibleViewport, setIsVisibleViewport] = useState(() =>
+    typeof window !== "undefined"
+      ? window.matchMedia("(min-width: 768px)").matches
+      : true,
+  );
   const [currentPrompt, setCurrentPrompt] = useState(0);
   const [isPeeking, setIsPeeking] = useState(false);
   const [isHovered, setIsHovered] = useState(false);
   const [isBlinking, setIsBlinking] = useState(false);
 
-  // Periodic peek logic
   useEffect(() => {
+    const mq = window.matchMedia("(min-width: 768px)");
+    const update = () => setIsVisibleViewport(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
+
+  // Periodic peek logic (tablet/desktop only)
+  useEffect(() => {
+    if (!isVisibleViewport) return;
     let retractTimer;
 
     const triggerPeek = () => {
@@ -65,10 +79,11 @@ export const PeekingRobot = () => {
       clearInterval(interval);
       clearTimeout(retractTimer);
     };
-  }, [isHovered]);
+  }, [isHovered, isVisibleViewport]);
 
-  // Natural blinking loop
+  // Natural blinking loop (tablet/desktop only)
   useEffect(() => {
+    if (!isVisibleViewport) return;
     let blinkTimeout;
     const blinkInterval = setInterval(() => {
       setIsBlinking(true);
@@ -79,7 +94,11 @@ export const PeekingRobot = () => {
       clearInterval(blinkInterval);
       clearTimeout(blinkTimeout);
     };
-  }, []);
+  }, [isVisibleViewport]);
+
+  if (!isVisibleViewport) {
+    return null;
+  }
 
   const promptData = PROMPTS[currentPrompt];
 
@@ -87,7 +106,7 @@ export const PeekingRobot = () => {
     <div
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
-      className={`fixed bottom-0 left-6 sm:left-10 flex flex-col items-start z-50 select-none transition-transform duration-500 ease-in-out ${
+      className={`hidden md:flex fixed bottom-0 left-6 sm:left-10 flex-col items-start z-50 select-none transition-transform duration-500 ease-in-out ${
         isPeeking || isHovered ? "translate-y-0" : "translate-y-full"
       }`}
     >

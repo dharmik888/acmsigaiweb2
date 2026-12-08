@@ -89,8 +89,8 @@ const StatBlock = ({ label, target, suffix = "+" }) => {
   const [ref, inView] = useInView(0.5);
   const value = useCountUp(target, inView);
   return (
-    <div ref={ref} className="text-center px-4">
-      <div className="text-5xl md:text-6xl font-black text-black tabular-nums">
+    <div ref={ref} className="text-center px-2 sm:px-4">
+      <div className="text-4xl sm:text-5xl md:text-6xl font-black text-black tabular-nums">
         {value}
         <span className="text-retroOrange">{suffix}</span>
       </div>
@@ -312,15 +312,15 @@ function HighlightsCarousel() {
           100% { transform: translateX(-50%); }
         }
       `}</style>
-      <div className="absolute top-0 left-6 md:left-12 -translate-y-1/2 z-20">
-        <span className="bg-retroOrange text-black border-2 border-black px-6 py-1.5 font-black text-sm uppercase tracking-widest shadow-brutal-sm -rotate-3 inline-block">
+      <div className="absolute top-0 left-4 sm:left-6 md:left-12 -translate-y-1/2 z-20">
+        <span className="bg-retroOrange text-black border-2 border-black px-4 sm:px-6 py-1 sm:py-1.5 font-black text-xs sm:text-sm uppercase tracking-widest shadow-brutal-sm -rotate-3 inline-block">
           ★ Event Highlights ★
         </span>
       </div>
 
       <div className="flex w-full overflow-hidden items-center whitespace-nowrap pt-8 pb-8 -mt-6 -mb-6">
         <div
-          className="flex gap-6 px-3 min-w-max"
+          className="flex gap-4 sm:gap-6 px-3 min-w-max"
           style={{
             animation: "marquee 50s linear infinite",
             animationPlayState: isHovered ? "paused" : "running",
@@ -330,7 +330,7 @@ function HighlightsCarousel() {
             (src, idx) => (
               <div
                 key={idx}
-                className="w-[240px] md:w-[320px] lg:w-[400px] shrink-0 border-3 border-black bg-white rounded-2xl overflow-hidden shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] aspect-[4/3] rotate-1 hover:-rotate-1 odd:-rotate-2 even:rotate-2 transition-transform duration-500 hover:scale-105 hover:z-30 relative cursor-pointer"
+                className="w-[220px] sm:w-[260px] md:w-[320px] lg:w-[400px] shrink-0 border-3 border-black bg-white rounded-2xl overflow-hidden shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] aspect-[4/3] rotate-1 hover:-rotate-1 odd:-rotate-2 even:rotate-2 transition-transform duration-500 hover:scale-105 hover:z-30 relative cursor-pointer"
               >
                 <img
                   src={src}
@@ -379,7 +379,7 @@ export default function Home() {
         onMouseLeave={() => setIsHeroHovered(false)}
       >
         {/* Main Hero Card — Navy surface, pop colors reserved for badges only */}
-        <section className="relative z-10 bg-[#0D47A1] border-3 border-black rounded-3xl shadow-brutal-lg px-6 pt-12 pb-12 text-center overflow-hidden min-h-[460px] md:min-h-[520px] flex items-center justify-center">
+        <section className="relative z-10 bg-[#0D47A1] border-3 border-black rounded-3xl shadow-brutal-lg px-4 sm:px-6 pt-10 pb-10 sm:pt-12 sm:pb-12 text-center overflow-hidden min-h-[380px] sm:min-h-[460px] md:min-h-[520px] flex items-center justify-center">
           {/* Pure Dots Background Matrix */}
           <div
             className="absolute inset-0 bg-[radial-gradient(#fff_1.5px,transparent_1.5px)] [background-size:16px_16px] opacity-10 pointer-events-none"
@@ -388,8 +388,8 @@ export default function Home() {
 
           {/* Central Content Box */}
           <div className="relative inline-block max-w-3xl mx-auto z-10 w-full">
-            {/* WIDE-SPREAD SPLASH ICONS LAYER */}
-            <div className="absolute inset-0 pointer-events-none z-0">
+            {/* WIDE-SPREAD SPLASH ICONS LAYER (Tablet / Desktop only) */}
+            <div className="hidden md:block absolute inset-0 pointer-events-none z-0">
               {EXPANDED_SPLASH_ICONS.map((item, idx) => {
                 const IconComponent = item.icon;
                 return (
@@ -419,12 +419,12 @@ export default function Home() {
               {/* Terminal Pill Tag — Lime accent text, orange icon pop */}
               <div
                 aria-hidden="true"
-                className="inline-flex items-center gap-2 bg-black text-retroLime border-3 border-black rounded-full px-4 py-2 font-mono text-xs md:text-sm font-bold uppercase tracking-wider mb-6 shadow-brutal-sm"
+                className="inline-flex items-center gap-2 max-w-full bg-black text-retroLime border-3 border-black rounded-full px-3 sm:px-4 py-1.5 sm:py-2 font-mono text-[11px] sm:text-xs md:text-sm font-bold uppercase tracking-wider mb-6 shadow-brutal-sm"
               >
                 <span className="w-2.5 h-2.5 rounded-full bg-retroLime animate-pulse shrink-0" />
 
                 {/* Fixed Character Width Container */}
-                <div className="relative flex items-center justify-center w-[25ch] h-5 overflow-hidden">
+                <div className="relative flex items-center justify-center w-[22ch] max-w-[60vw] sm:w-[25ch] h-5 overflow-hidden">
                   <div className="flex items-center justify-center whitespace-nowrap">
                     <span>{typedTag}</span>
                     <span className="inline-block w-[2px] h-4 bg-retroLime animate-pulse ml-0.5 shrink-0" />
@@ -437,14 +437,14 @@ export default function Home() {
                 />
               </div>
 
-              <h1 className="text-5xl sm:text-6xl md:text-7xl font-black uppercase leading-[1.05] tracking-tight text-white">
+              <h1 className="text-3xl sm:text-5xl md:text-7xl font-black uppercase leading-[1.08] tracking-tight text-white max-w-full">
                 Welcome to <br />
-                <span className="inline-flex items-center gap-2.5 bg-retroLime text-black border-3 border-black rounded-full px-5 py-1.5 align-middle shadow-brutal-sm transform -rotate-1 hover:rotate-1 transition-transform cursor-pointer mt-2">
+                <span className="inline-flex flex-wrap items-center justify-center gap-2 sm:gap-2.5 max-w-full bg-retroLime text-black border-3 border-black rounded-full px-4 sm:px-5 py-1.5 align-middle shadow-brutal-sm transform -rotate-1 hover:rotate-1 transition-transform cursor-pointer mt-2 text-2xl sm:text-5xl md:text-6xl">
                   <span className="tracking-normal font-black">
                     TCET ACM SIGAI
                   </span>
-                  <span className="bg-white border-2 border-black rounded-full p-1.5 flex items-center justify-center text-black">
-                    <Sparkles size={18} strokeWidth={2.5} />
+                  <span className="bg-white border-2 border-black rounded-full p-1 sm:p-1.5 flex items-center justify-center text-black shrink-0">
+                    <Sparkles size={16} strokeWidth={2.5} />
                   </span>
                 </span>
               </h1>
@@ -461,8 +461,8 @@ export default function Home() {
       {/* ================= ABOUT ================= */}
       <Reveal className="mt-10">
         <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="bg-white border-3 border-black rounded-3xl p-8 md:p-12 shadow-brutal">
-            <h2 className="text-3xl font-black uppercase text-black mb-2">
+          <div className="bg-white border-3 border-black rounded-3xl p-6 sm:p-8 md:p-12 shadow-brutal">
+            <h2 className="text-2xl sm:text-3xl font-black uppercase text-black mb-2">
               About TCET ACM SIGAI
             </h2>
             <h3 className="text-xl font-bold text-retroOrange mb-4 uppercase tracking-wide">
@@ -520,8 +520,8 @@ export default function Home() {
 
       {/* ================= STATS ================= */}
       <Reveal className="mt-16">
-        <section className="max-w-6xl mx-auto px-6">
-          <div className="bg-white border-3 border-black rounded-3xl p-8 md:p-10 shadow-brutal grid grid-cols-2 md:grid-cols-4 gap-6">
+        <section className="max-w-6xl mx-auto px-4 sm:px-6">
+          <div className="bg-white border-3 border-black rounded-3xl p-6 sm:p-8 md:p-10 shadow-brutal grid grid-cols-2 md:grid-cols-4 gap-5 sm:gap-6">
             <StatBlock label="Founded" target={2023} suffix="" />
             <StatBlock label="Active Members" target={150} />
             <StatBlock label="Events Hosted" target={20} />
@@ -531,10 +531,10 @@ export default function Home() {
       </Reveal>
 
       {/* ================= VISION & MISSION ================= */}
-      <section className="max-w-6xl mx-auto px-6 mt-16 grid md:grid-cols-2 gap-6">
+      <section className="max-w-6xl mx-auto px-4 sm:px-6 mt-16 grid md:grid-cols-2 gap-6">
         {PILLARS.map((p, i) => (
           <Reveal key={p.label} delay={i * 100}>
-            <div className="group relative hover-brutal-lift bg-white border-3 border-black rounded-2xl p-6 shadow-brutal-sm flex gap-4 h-full cursor-pointer">
+            <div className="group relative hover-brutal-lift bg-white border-3 border-black rounded-2xl p-5 sm:p-6 shadow-brutal-sm flex flex-col sm:flex-row gap-4 h-full cursor-pointer">
               <BlogCharm type={p.charmType} color={p.color} />
               <div
                 className={`${p.color} border-3 border-black rounded-xl w-14 h-14 flex items-center justify-center shrink-0 shadow-brutal-sm`}
@@ -555,13 +555,13 @@ export default function Home() {
       </section>
 
       {/* ================= WHAT WE DO ================= */}
-      <section className="max-w-6xl mx-auto px-6 mt-20">
+      <section className="max-w-6xl mx-auto px-4 sm:px-6 mt-20">
         <Reveal>
           <div className="text-center mb-10">
             <span className="bg-retroLime border-3 border-black rounded-full px-4 py-1 text-xs font-black uppercase tracking-wide shadow-brutal-sm">
               Our Focus
             </span>
-            <h2 className="text-4xl md:text-5xl font-black uppercase tracking-tight text-black mt-4">
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-black uppercase tracking-tight text-black mt-4">
               What We Do
             </h2>
           </div>

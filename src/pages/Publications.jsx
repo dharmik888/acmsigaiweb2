@@ -277,7 +277,16 @@ function ArcMagazineCard({ mag, isActive, onClick }) {
    ────────────────────────────────────────────── */
 export default function Publications() {
   const [activeIndex, setActiveIndex] = useState(MAGAZINES.length - 1);
+  const [viewportWidth, setViewportWidth] = useState(() =>
+    typeof window !== "undefined" ? window.innerWidth : 1280,
+  );
   const activeMag = MAGAZINES[activeIndex] || MAGAZINES[0];
+
+  useEffect(() => {
+    const onResize = () => setViewportWidth(window.innerWidth);
+    window.addEventListener("resize", onResize, { passive: true });
+    return () => window.removeEventListener("resize", onResize);
+  }, []);
 
   useBoundaryScrollNav({
     prevTo: "/blogs",
@@ -317,7 +326,11 @@ export default function Publications() {
     if (diff > total / 2) diff -= total;
     if (diff < -total / 2) diff += total;
 
-    const isVisible = Math.abs(diff) <= 3;
+    const isMobile = viewportWidth < 640;
+    const isTablet = viewportWidth >= 640 && viewportWidth < 1024;
+    const maxDiff = isMobile ? 2 : 3;
+
+    const isVisible = Math.abs(diff) <= maxDiff;
     if (!isVisible) {
       return {
         x: diff * 200,
@@ -330,11 +343,11 @@ export default function Publications() {
       };
     }
 
-    const stepX = 132;
+    const stepX = isMobile ? 78 : isTablet ? 105 : 132;
     const x = diff * stepX;
     // Center card rises up, outer cards dip down into a true arc
-    const y = diff === 0 ? -24 : Math.pow(Math.abs(diff), 2) * 18 + 6;
-    const rotate = diff * 14;
+    const y = diff === 0 ? -24 : Math.pow(Math.abs(diff), 2) * (isMobile ? 14 : 18) + 6;
+    const rotate = diff * (isMobile ? 11 : 14);
     const scale = diff === 0 ? 1.08 : Math.max(0.76, 1 - Math.abs(diff) * 0.08);
     const zIndex = 30 - Math.abs(diff) * 5;
     const opacity = diff === 0 ? 1 : Math.max(0.72, 1 - Math.abs(diff) * 0.09);
