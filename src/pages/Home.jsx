@@ -110,8 +110,9 @@ const PillButton = ({
 }) => (
   <Link
     to={to}
-    className={`group inline-flex items-center gap-2 ${solid ? color : "bg-white hover:bg-slate-100"
-      } ${textClass} font-black uppercase text-sm px-7 py-3.5 border-3 border-black rounded-full btn-brutal-press`}
+    className={`group inline-flex items-center gap-2 ${
+      solid ? color : "bg-white hover:bg-slate-100"
+    } ${textClass} font-black uppercase text-sm px-7 py-3.5 border-3 border-black rounded-full btn-brutal-press`}
   >
     {children}
     <ArrowRight
@@ -129,14 +130,14 @@ const PILLARS = [
     label: "Our Vision",
     color: "bg-retroSky",
     charmType: "idea",
-    text: "To be the AI/ML community every TCET student turns to first — where curiosity becomes research, and research becomes real work.",
+    text: "To become a department of international relevance in the field of Artificial Intelligence and Machine Learning.",
   },
   {
     icon: Compass,
     label: "Our Mission",
     color: "bg-retroOrange",
     charmType: "rocket",
-    text: "Give students hands-on AI/ML experience through workshops, hackathons, and mentorship — and connect it to real research and industry.",
+    text: "To deliver industry-aligned AI & ML education, foster real-world research, and develop ethical, globally competent professionals.",
   },
 ];
 
@@ -325,18 +326,20 @@ function HighlightsCarousel() {
             animationPlayState: isHovered ? "paused" : "running",
           }}
         >
-          {[...HOME_CAROUSEL_IMAGES, ...HOME_CAROUSEL_IMAGES].map((src, idx) => (
-            <div
-              key={idx}
-              className="w-[240px] md:w-[320px] lg:w-[400px] shrink-0 border-3 border-black bg-white rounded-2xl overflow-hidden shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] aspect-[4/3] rotate-1 hover:-rotate-1 odd:-rotate-2 even:rotate-2 transition-transform duration-500 hover:scale-105 hover:z-30 relative cursor-pointer"
-            >
-              <img
-                src={src}
-                alt="Highlight Event"
-                className="w-full h-full object-cover grayscale-[20%] sepia-[10%] hover:grayscale-0 hover:sepia-0 transition-all duration-500 pointer-events-none"
-              />
-            </div>
-          ))}
+          {[...HOME_CAROUSEL_IMAGES, ...HOME_CAROUSEL_IMAGES].map(
+            (src, idx) => (
+              <div
+                key={idx}
+                className="w-[240px] md:w-[320px] lg:w-[400px] shrink-0 border-3 border-black bg-white rounded-2xl overflow-hidden shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] aspect-[4/3] rotate-1 hover:-rotate-1 odd:-rotate-2 even:rotate-2 transition-transform duration-500 hover:scale-105 hover:z-30 relative cursor-pointer"
+              >
+                <img
+                  src={src}
+                  alt="Highlight Event"
+                  className="w-full h-full object-cover grayscale-[20%] sepia-[10%] hover:grayscale-0 hover:sepia-0 transition-all duration-500 pointer-events-none"
+                />
+              </div>
+            ),
+          )}
         </div>
       </div>
     </div>
@@ -392,10 +395,11 @@ export default function Home() {
                 return (
                   <div
                     key={idx}
-                    className={`absolute ${item.pos} transition-all duration-500 cubic-bezier(0.34, 1.56, 0.64, 1) pointer-events-auto ${isHeroHovered
-                      ? `opacity-100 ${item.transformHover}`
-                      : "opacity-0 scale-50 translate-x-0 translate-y-0"
-                      }`}
+                    className={`absolute ${item.pos} transition-all duration-500 cubic-bezier(0.34, 1.56, 0.64, 1) pointer-events-auto ${
+                      isHeroHovered
+                        ? `opacity-100 ${item.transformHover}`
+                        : "opacity-0 scale-50 translate-x-0 translate-y-0"
+                    }`}
                     style={{
                       transitionDelay: isHeroHovered ? `${idx * 25}ms` : "0ms",
                     }}
@@ -597,7 +601,6 @@ export default function Home() {
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-12 mb-8">
         <HighlightsCarousel />
       </section>
-
     </div>
   );
 }

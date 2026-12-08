@@ -5,8 +5,8 @@ import defaultPlaceholderImg from "../assets/placeholder-user.webp";
 
 // Faculty Images
 import drShiwaniImg from "../assets/dr_shiwani_gupta.webp";
-import mrsPranjaliImg from "../assets/mrs_pranjali_sankhe.webp";
-import mrKunalImg from "../assets/mr_kunal_pandey.webp";
+import PratikImg from "../assets/Pratik.png";
+import Anand from "../assets/Anand.png";
 
 // Core Team Images
 import pranavImg from "../assets/Pranav.webp";
@@ -49,26 +49,26 @@ export const facultyMembers = [
     img: drShiwaniImg,
   },
   {
-    id: "mrs-pranjali-sankhe",
-    name: "Mrs. Pranjali Sankhe",
+    id: "pratik-dave",
+    name: "Mr. Pratik Dava",
     position: "Assistant Professor",
     badgeTag: "FACULTY IN-CHARGE",
     accent: "bg-retroSky",
     accentBorder: "border-retroSky",
     bio: "Guiding ideas with purpose, discipline, and a vision for progress.",
-    linkedin: "https://www.linkedin.com/in/pranjali-sankhe-5421aa160/",
-    img: mrsPranjaliImg,
+    linkedin: "https://www.linkedin.com/in/pratik-dave-748ab8204/",
+    img: PratikImg,
   },
   {
-    id: "mr-kunal-pandey",
-    name: "Mr. Kunal Pandey",
+    id: "mr-anand-maha",
+    name: "Mr. Anand Maha",
     position: "Assistant Professor",
-    badgeTag: "FACULTY MENTOR",
+    badgeTag: "FACULTY INCHARGE",
     accent: "bg-retroLime",
     accentBorder: "border-retroLime",
     bio: "Bridging the gap between theoretical knowledge and practical AI implementation.",
-    linkedin: "https://www.linkedin.com/in/kunal-pandey-582228314/",
-    img: mrKunalImg,
+    linkedin: "https://www.linkedin.com/in/anand-maha-367ba2a3/",
+    img: Anand,
   },
 ];
 

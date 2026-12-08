@@ -106,7 +106,7 @@ const getPositionIcon = (position) => {
 };
 
 /* ================= INDIVIDUAL MEMBER CARD ================= */
-function TeamCard({ member, isActive, columnIndex = 0 }) {
+function TeamCard({ member, isActive, columnIndex = 0, featured = false }) {
   const cardRef = useRef(null);
 
   const accentBg = member.accent || member.badgeBg || "bg-retroYellow";
@@ -142,8 +142,12 @@ function TeamCard({ member, isActive, columnIndex = 0 }) {
       data-id={member.id || member.name.toLowerCase().replace(/\s+/g, "-")}
     >
       {/* Name + Designation */}
-      <div className="w-full max-w-xs mb-4 min-h-[92px] flex flex-col justify-end">
-        <h3 className={`font-black uppercase tracking-tight text-black leading-none mb-2 ${member.name.length > 18 ? 'text-xl md:text-2xl' : 'text-2xl md:text-3xl'}`}>
+      <div
+        className={`w-full ${featured ? "max-w-md" : "max-w-xs"} mb-4 min-h-[92px] flex flex-col justify-end`}
+      >
+        <h3
+          className={`font-black uppercase tracking-tight text-black leading-none mb-2 ${member.name.length > 18 ? "text-xl md:text-2xl" : "text-2xl md:text-3xl"}`}
+        >
           {member.name}
         </h3>
 
@@ -173,9 +177,11 @@ function TeamCard({ member, isActive, columnIndex = 0 }) {
             : "2px 2px 0px 0px #000000",
         }}
         transition={{ duration: 0.3 }}
-        className={`relative w-full max-w-xs p-3.5 rounded-3xl border-3 border-black ${accentBg} transition-all`}
+        className={`relative w-full ${featured ? "max-w-md" : "max-w-xs"} p-3.5 rounded-3xl border-3 border-black ${accentBg} transition-all`}
       >
-        <div className="relative aspect-[4/5] overflow-hidden rounded-2xl border-2 border-black bg-black">
+        <div
+          className={`relative ${featured ? "aspect-[4/5]" : "aspect-[4/5]"} overflow-hidden rounded-2xl border-2 border-black bg-black`}
+        >
           <img
             src={getMemberImage(member)}
             alt={member.name}
@@ -193,7 +199,7 @@ function TeamCard({ member, isActive, columnIndex = 0 }) {
           delay: columnIndex * 0.15 + 0.35,
           ease: "easeOut",
         }}
-        className="w-full max-w-xs space-y-3 mt-5 text-center"
+        className={`w-full ${featured ? "max-w-md" : "max-w-xs"} space-y-3 mt-5 text-center`}
       >
         <p
           className={`text-black font-bold text-sm leading-relaxed border-l-4 border-black pl-4 py-2 ${accentBg} rounded-r-2xl shadow-sm text-left`}
@@ -253,7 +259,11 @@ function HoverTeamCard({ member, columnIndex = 0 }) {
   });
 
   const yPos = useTransform(scrollYProgress, [0, 0.5, 1], [30, 0, -20]);
-  const opacity = useTransform(scrollYProgress, [0, 0.2, 0.85, 1], [0.2, 1, 1, 0.4]);
+  const opacity = useTransform(
+    scrollYProgress,
+    [0, 0.2, 0.85, 1],
+    [0.2, 1, 1, 0.4],
+  );
 
   return (
     <motion.div
@@ -279,13 +289,13 @@ function HoverTeamCard({ member, columnIndex = 0 }) {
             alt={member.name}
             className="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-110"
           />
-          
+
           {/* Hover Overlay */}
           <div className="absolute inset-0 bg-black/80 backdrop-blur-[2px] flex flex-col justify-end p-5 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
             <h3 className="font-black uppercase tracking-tight text-white text-xl sm:text-2xl mb-2 drop-shadow-md">
               {member.name}
             </h3>
-            
+
             <div className="inline-flex items-center gap-1.5 bg-white text-black font-black text-[10px] uppercase border-2 border-black px-2.5 py-1 rounded-full shadow-sm w-fit mb-3">
               {getPositionIcon(displayPosition)}
               <span>{displayPosition}</span>
@@ -419,16 +429,32 @@ export default function Team() {
         </div>
 
         <div className="bg-[#FAF7F2] border-3 border-black rounded-3xl p-6 sm:p-10 shadow-md">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-14 justify-items-center">
-            {facultyMembers.map((member, index) => (
+          {/* Featured faculty sponsor */}
+          {facultyMembers.length > 0 && (
+            <div className="flex justify-center mb-14">
               <TeamCard
-                key={member.id}
-                member={member}
-                isActive={activeMemberId === member.id}
-                columnIndex={index % 2}
+                key={facultyMembers[0].id}
+                member={facultyMembers[0]}
+                isActive={activeMemberId === facultyMembers[0].id}
+                columnIndex={0}
+                featured
               />
-            ))}
-          </div>
+            </div>
+          )}
+
+          {/* Remaining faculty members */}
+          {facultyMembers.length > 1 && (
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-14 justify-items-center">
+              {facultyMembers.slice(1).map((member, index) => (
+                <TeamCard
+                  key={member.id}
+                  member={member}
+                  isActive={activeMemberId === member.id}
+                  columnIndex={index % 2}
+                />
+              ))}
+            </div>
+          )}
         </div>
       </div>
 

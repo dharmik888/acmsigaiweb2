@@ -1,269 +1,469 @@
-import React from "react";
+import { useCallback, useEffect, useState } from "react";
+import { motion } from "framer-motion";
+import {
+  ArrowUpRight,
+  ChevronLeft,
+  ChevronRight,
+  BookOpen,
+} from "lucide-react";
 
 /* ──────────────────────────────────────────────
-   Inline UI Components (self-contained file)
+   Fallback Hook (replaces missing useBoundaryScrollNav)
    ────────────────────────────────────────────── */
-
-const SectionHeader = ({ title, subtitle, badgeText }) => {
-  return (
-    <div className="text-center my-8 relative inline-block w-full">
-      {badgeText && (
-        <span className="bg-retroOrange text-black font-black text-xs px-3.5 py-1 border-3 border-black rounded-full uppercase tracking-wider inline-block -rotate-2 mb-3 shadow-brutal-sm select-none">
-          {badgeText}
-        </span>
-      )}
-      <h2 className="text-4xl md:text-5xl font-black uppercase tracking-tight text-black">
-        {title}
-      </h2>
-      {subtitle && (
-        <p className="text-black/80 font-bold mt-2 max-w-2xl mx-auto text-sm md:text-base">
-          {subtitle}
-        </p>
-      )}
-    </div>
-  );
-};
-
-const Button = ({
-  children,
-  variant = "pink",
-  size = "md",
-  className = "",
-  ...props
-}) => {
-  const baseStyles =
-    "inline-flex items-center justify-center font-black border-3 border-black rounded-xl transition-all duration-150 active:translate-x-0.5 active:translate-y-0.5 shadow-brutal hover:shadow-brutal-sm cursor-pointer select-none";
-
-  const sizeStyles = {
-    sm: "px-4 py-2 text-xs sm:text-sm",
-    md: "px-6 py-2.5 text-sm sm:text-base",
-    lg: "px-8 py-3.5 text-base sm:text-lg",
-  };
-
-  const variantStyles = {
-    pink: "bg-retroPink text-black hover:bg-black hover:text-white",
-    yellow: "bg-retroYellow text-black hover:bg-black hover:text-white",
-    orange: "bg-retroOrange text-black hover:bg-black hover:text-white",
-    lime: "bg-retroLime text-black hover:bg-black hover:text-white",
-    white: "bg-white text-black hover:bg-black hover:text-white",
-    dark: "bg-black text-white hover:bg-retroOrange hover:text-black",
-  };
-
-  return (
-    <button
-      className={`${baseStyles} ${sizeStyles[size] || sizeStyles.md} ${
-        variantStyles[variant] || variantStyles.pink
-      } ${className}`}
-      {...props}
-    >
-      {children}
-    </button>
-  );
-};
+const useBoundaryScrollNav = () => ({
+  topPull: 0,
+  bottomPull: 0,
+});
 
 /* ──────────────────────────────────────────────
-   Magazine Data
+   Tejas Magazine Archive — Complete Edition Data
    ────────────────────────────────────────────── */
-
-const sampleMagazines = [
+const MAGAZINES = [
   {
-    title: "Tejas Vol 5.2",
-    smallDescription: "",
-    bookLink: "https://online.pubhtml5.com/ammcl/bsop/",
-    image: {
-      fileName: "Tejas-5-2-Main.webp",
-      url: "https://online.pubhtml5.com/ammcl/bsop/files/shot.jpg",
-    },
-    views: 0,
-    optionDate: 2025,
-    latest: "yes",
-    accent: "bg-retroLime",
-  },
-  {
-    title: "Tejas Vol 5.1",
-    smallDescription: "",
-    bookLink: "https://online.pubhtml5.com/fmpgh/fjuo/",
-    image: {
-      fileName: "Tejas-5-1-Main.webp",
-      url: "https://i.ibb.co/mCWvTLqX/Tejas-5-1-Main.jpg",
-    },
-    views: 0,
-    optionDate: 2025,
-    accent: "bg-retroYellow",
-  },
-  {
-    title: "Tejas Vol 4.2",
-    smallDescription: "",
-    bookLink: "https://online.pubhtml5.com/rylr/mdds/",
-    image: {
-      fileName: "TejasVolume42.webp",
-      url: "https://res.cloudinary.com/df9us90ur/image/upload/v1748405489/TejasVolume42.jpg",
-    },
-    views: 0,
-    optionDate: 2024,
-    accent: "bg-retroCyan",
-  },
-  {
-    title: "Tejas Vol 4.1",
-    smallDescription: "",
-    bookLink: "https://online.pubhtml5.com/eqdgd/rjrs/",
-    image: {
-      fileName: "TejadVol41.webp",
-      url: "https://res.cloudinary.com/df9us90ur/image/upload/v1729399795/TejasVol4.1.jpg",
-    },
-    views: 0,
-    optionDate: 2024,
-    accent: "bg-retroOrange",
-  },
-  {
-    title: "Tejas Vol 3.2",
-    smallDescription: "",
-    bookLink: "https://pubhtml5.com/hiwar/bcxj/",
-    image: {
-      fileName: "TejadVol32.webp",
-      url: "https://res.cloudinary.com/df9us90ur/image/upload/v1729399795/TejasVol3.2.jpg",
-    },
-    views: 0,
-    optionDate: 2024,
-    accent: "bg-retroPink",
-  },
-  {
-    title: "Tejas Vol 3.1",
-    smallDescription: "",
-    bookLink: "https://pubhtml5.com/hiwar/vfrp/",
-    image: {
-      fileName: "TejadVol31.webp",
-      url: "https://res.cloudinary.com/df9us90ur/image/upload/v1728923748/TejasVol3.1.avif",
-    },
-    views: 0,
-    optionDate: 2023,
-    accent: "bg-retroLime",
-  },
-  {
-    title: "Tejas Vol 2",
-    smallDescription: "",
-    bookLink: "https://pubhtml5.com/hiwar/uqpn/",
-    image: {
-      fileName: "TejadVol2.webp",
-      url: "https://res.cloudinary.com/df9us90ur/image/upload/v1728923716/TejasVol2.avif",
-    },
-    views: 0,
-    optionDate: 2023,
-    accent: "bg-retroPurple",
-  },
-  {
+    id: "vol-1",
     title: "Tejas Vol 1",
-    smallDescription: "",
+    editionTag: "INAUGURAL ISSUE",
     bookLink: "https://online.pubhtml5.com/hiwar/abef/",
     image: {
-      fileName: "TejadVol1.webp",
       url: "https://res.cloudinary.com/df9us90ur/image/upload/v1728923642/TejasVol1.avif",
     },
-    views: 0,
-    optionDate: 2022,
-    accent: "bg-retroYellow",
+    year: 2022,
+    fallbackBg: "#0D47A1",
+    fallbackInk: "#ffffff",
+    cardBg: "bg-retroCitrus",
+  },
+  {
+    id: "vol-2",
+    title: "Tejas Vol 2",
+    editionTag: "NEURAL FRONTIERS",
+    bookLink: "https://pubhtml5.com/hiwar/uqpn/",
+    image: {
+      url: "https://res.cloudinary.com/df9us90ur/image/upload/v1728923716/TejasVol2.avif",
+    },
+    year: 2023,
+    fallbackBg: "#1565C0",
+    fallbackInk: "#ffffff",
+    cardBg: "bg-retroSky",
+  },
+  {
+    id: "vol-3-1",
+    title: "Tejas Vol 3.1",
+    editionTag: "GENERATIVE SHIFT",
+    bookLink: "https://pubhtml5.com/hiwar/vfrp/",
+    image: {
+      url: "https://res.cloudinary.com/df9us90ur/image/upload/v1728923748/TejasVol3.1.avif",
+    },
+    year: 2023,
+    fallbackBg: "#1976D2",
+    fallbackInk: "#ffffff",
+    cardBg: "bg-retroLime",
+  },
+  {
+    id: "vol-3-2",
+    title: "Tejas Vol 3.2",
+    editionTag: "MONOGRAPH EDITION",
+    bookLink: "https://pubhtml5.com/hiwar/bcxj/",
+    image: {
+      url: "https://res.cloudinary.com/df9us90ur/image/upload/v1729399795/TejasVol3.2.jpg",
+    },
+    year: 2024,
+    fallbackBg: "#0D47A1",
+    fallbackInk: "#ffffff",
+    cardBg: "bg-retroCitrus",
+  },
+  {
+    id: "vol-4-1",
+    title: "Tejas Vol 4.1",
+    editionTag: "COGNITIVE SYSTEMS",
+    bookLink: "https://online.pubhtml5.com/eqdgd/rjrs/",
+    image: {
+      url: "https://res.cloudinary.com/df9us90ur/image/upload/v1729399795/TejasVol4.1.jpg",
+    },
+    year: 2024,
+    fallbackBg: "#2196F3",
+    fallbackInk: "#ffffff",
+    cardBg: "bg-retroSky",
+  },
+  {
+    id: "vol-4-2",
+    title: "Tejas Vol 4.2",
+    editionTag: "QUANTUM & EDGE",
+    bookLink: "https://online.pubhtml5.com/rylr/mdds/",
+    image: {
+      url: "https://res.cloudinary.com/df9us90ur/image/upload/v1748405489/TejasVolume42.jpg",
+    },
+    year: 2024,
+    fallbackBg: "#1565C0",
+    fallbackInk: "#ffffff",
+    cardBg: "bg-retroLime",
+  },
+  {
+    id: "vol-5-1",
+    title: "Tejas Vol 5.1",
+    editionTag: "SYNTHESIS ISSUE",
+    bookLink: "https://online.pubhtml5.com/fmpgh/fjuo/",
+    image: {
+      url: "https://i.ibb.co/mCWvTLqX/Tejas-5-1-Main.jpg",
+    },
+    year: 2025,
+    fallbackBg: "#1976D2",
+    fallbackInk: "#ffffff",
+    cardBg: "bg-retroCitrus",
+  },
+  {
+    id: "vol-5-2",
+    title: "Tejas Vol 5.2",
+    editionTag: "LATEST ISSUE",
+    bookLink: "https://online.pubhtml5.com/ammcl/bsop/",
+    image: {
+      url: "https://online.pubhtml5.com/ammcl/bsop/files/shot.jpg",
+    },
+    year: 2025,
+    fallbackBg: "#0D47A1",
+    fallbackInk: "#ffffff",
+    cardBg: "bg-retroSky",
   },
 ];
 
 /* ──────────────────────────────────────────────
-   Publications Component
+   Scalloped Wavy Arch Divider (Blue Theme)
    ────────────────────────────────────────────── */
+function ScallopedArchDivider() {
+  const scallops = Array.from({ length: 28 }, (_, i) => {
+    const startX = i * 50;
+    const midX = startX + 25;
+    const endX = startX + 50;
+    return `Q ${midX},2 ${endX},22`;
+  }).join(" ");
 
-export default function Publications() {
   return (
-    <div className="space-y-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 mt-6 pb-24">
-      {/* Hero Section */}
-      <SectionHeader
-        title="MAGAZINE & TEJAS"
-        subtitle="Explore our flagship technical magazines, AI research, and student-written editions."
-        badgeText="MAGAZINES"
+    <div
+      className="relative w-full max-w-6xl mx-auto overflow-hidden select-none py-1"
+      aria-hidden="true"
+    >
+      <svg
+        viewBox="0 0 1400 32"
+        className="w-full h-5 sm:h-7 block text-black/45"
+        preserveAspectRatio="none"
+        fill="none"
+      >
+        <path
+          d={`M 0,22 ${scallops}`}
+          stroke="currentColor"
+          strokeWidth="2.5"
+          strokeLinecap="round"
+        />
+        <circle
+          cx="25"
+          cy="4"
+          r="2.8"
+          fill="#2196F3"
+          stroke="#000"
+          strokeWidth="1"
+        />
+        <circle
+          cx="700"
+          cy="4"
+          r="3"
+          fill="#90CAF9"
+          stroke="#000"
+          strokeWidth="1"
+        />
+        <circle
+          cx="1375"
+          cy="4"
+          r="2.8"
+          fill="#0D47A1"
+          stroke="#000"
+          strokeWidth="1"
+        />
+      </svg>
+    </div>
+  );
+}
+
+/* ──────────────────────────────────────────────
+   Individual Magazine Cover Card in the Curved Arc
+   ────────────────────────────────────────────── */
+function ArcMagazineCard({ mag, isActive, onClick }) {
+  const [imgError, setImgError] = useState(false);
+
+  return (
+    <motion.div
+      layout
+      onClick={onClick}
+      role="button"
+      tabIndex={0}
+      aria-label={`${mag.title} (${mag.year}) - ${
+        isActive ? "Click to open reader" : "Click to focus"
+      }`}
+      onKeyDown={(e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          onClick();
+        }
+      }}
+      className={`group relative rounded-2xl overflow-hidden cursor-pointer select-none outline-none ${
+        isActive
+          ? "border-3 border-black shadow-brutal-lg ring-3 ring-retroOrange"
+          : "border-3 border-black/80 hover:border-black shadow-brutal"
+      }`}
+      style={{
+        width: "clamp(115px, 15vw, 175px)",
+        aspectRatio: "3 / 4.15",
+        backgroundColor: mag.fallbackBg,
+      }}
+    >
+      {!imgError ? (
+        <img
+          src={mag.image.url}
+          alt={`${mag.title} cover`}
+          loading="lazy"
+          decoding="async"
+          referrerPolicy="no-referrer"
+          onError={() => setImgError(true)}
+          className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
+        />
+      ) : (
+        <div
+          className="w-full h-full p-4 flex flex-col justify-between text-left"
+          style={{ backgroundColor: mag.fallbackBg, color: mag.fallbackInk }}
+        >
+          <div className="font-mono text-[9px] font-bold uppercase tracking-widest opacity-80">
+            TCET SIGAI
+          </div>
+          <div>
+            <p className="font-mono text-[8px] uppercase tracking-wider opacity-75 mb-1">
+              {mag.editionTag}
+            </p>
+            <div className="font-sans font-black text-base sm:text-lg leading-tight uppercase">
+              {mag.title}
+            </div>
+          </div>
+          <div className="font-mono text-[9px] uppercase tracking-widest opacity-75">
+            {mag.year}
+          </div>
+        </div>
+      )}
+
+      <div
+        className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-transparent via-white/10 to-transparent"
+        aria-hidden="true"
       />
 
-      {/* Grid of Magazines with Tactile & Visual Upgrades */}
-      <div className="flex flex-wrap justify-center gap-8">
-        {sampleMagazines.map((mag, index) => {
-          const volLabel = mag.title.replace("Tejas ", "");
-          const cardBg = mag.accent || "bg-retroYellow";
+      {isActive && (
+        <div className="absolute top-2 left-2 right-2 flex items-center justify-between z-10 pointer-events-none">
+          <span className="bg-retroOrange text-white font-mono text-[9px] font-black uppercase px-2 py-0.5 rounded border-2 border-black shadow-brutal-sm">
+            ACTIVE
+          </span>
+          <span className="bg-retroWhite text-retroBlack font-mono text-[9px] font-bold px-2 py-0.5 rounded border-2 border-black shadow-brutal-sm">
+            {mag.year}
+          </span>
+        </div>
+      )}
 
-          return (
-            <div
-              key={index}
-              style={{ animationDelay: `${index * 120}ms` }}
-              className={`animate-card-enter group/card border-3 border-black rounded-3xl p-5 shadow-brutal-lg ${cardBg} flex flex-col justify-between transition-all duration-300 ease-out hover:-translate-y-2 hover:-translate-x-1 hover:shadow-brutal-xl relative w-full md:w-[calc(50%-1rem)] lg:w-[calc(33.333%-1.4rem)]`}
-            >
-              {/* Latest Issue Spotlight Tag */}
-              {mag.latest === "yes" && (
-                <div className="absolute -top-3.5 right-5 z-20 bg-black text-white text-[11px] font-black tracking-wider uppercase px-3.5 py-1 rounded-full border-2 border-black shadow-brutal-sm select-none transform -rotate-1">
-                  LATEST ISSUE
-                </div>
-              )}
+      <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-retroNavy/95 via-retroNavy/70 to-transparent p-2.5 pt-6 flex items-center justify-between opacity-0 group-hover:opacity-100 transition-opacity">
+        <span className="font-mono text-[9.5px] font-bold uppercase text-white tracking-wider truncate max-w-[80%]">
+          {mag.title}
+        </span>
+        <ArrowUpRight className="w-3.5 h-3.5 text-retroSky shrink-0" />
+      </div>
+    </motion.div>
+  );
+}
 
-              <div>
-                {/* Cover Image Container */}
-                <div
-                  className="relative border-3 border-black rounded-2xl overflow-hidden mb-5 w-full aspect-[711/1009] bg-black group cursor-pointer"
-                  style={{ aspectRatio: "711 / 1009" }}
-                  onClick={() =>
-                    window.open(mag.bookLink, "_blank", "noopener,noreferrer")
-                  }
+/* ──────────────────────────────────────────────
+   Main Publications Page — Tejas Digital Section
+   ────────────────────────────────────────────── */
+export default function Publications() {
+  const [activeIndex, setActiveIndex] = useState(MAGAZINES.length - 1);
+  const activeMag = MAGAZINES[activeIndex] || MAGAZINES[0];
+
+  useBoundaryScrollNav({
+    prevTo: "/blogs",
+    prevState: { fromNext: true, transitionDir: "up" },
+    nextTo: "/team",
+    nextState: { transitionDir: "down" },
+  });
+
+  const handlePrev = useCallback(() => {
+    setActiveIndex((prev) => (prev > 0 ? prev - 1 : MAGAZINES.length - 1));
+  }, []);
+
+  const handleNext = useCallback(() => {
+    setActiveIndex((prev) => (prev < MAGAZINES.length - 1 ? prev + 1 : 0));
+  }, []);
+
+  useEffect(() => {
+    const onKey = (e) => {
+      if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        handlePrev();
+      } else if (e.key === "ArrowRight") {
+        e.preventDefault();
+        handleNext();
+      } else if (e.key === "Enter" && !e.target.closest("button, a")) {
+        window.open(activeMag.bookLink, "_blank", "noopener,noreferrer");
+      }
+    };
+
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [activeMag.bookLink, handleNext, handlePrev]);
+
+  const getCardTransform = (idx) => {
+    const total = MAGAZINES.length;
+    let diff = (idx - activeIndex) % total;
+    if (diff > total / 2) diff -= total;
+    if (diff < -total / 2) diff += total;
+
+    const isVisible = Math.abs(diff) <= 3;
+    if (!isVisible) {
+      return {
+        x: diff * 200,
+        y: 220,
+        rotate: diff * 40,
+        scale: 0.5,
+        zIndex: 0,
+        opacity: 0,
+        pointerEvents: "none",
+      };
+    }
+
+    const stepX = 132;
+    const x = diff * stepX;
+    // Center card rises up, outer cards dip down into a true arc
+    const y = diff === 0 ? -24 : Math.pow(Math.abs(diff), 2) * 18 + 6;
+    const rotate = diff * 14;
+    const scale = diff === 0 ? 1.08 : Math.max(0.76, 1 - Math.abs(diff) * 0.08);
+    const zIndex = 30 - Math.abs(diff) * 5;
+    const opacity = diff === 0 ? 1 : Math.max(0.72, 1 - Math.abs(diff) * 0.09);
+
+    return {
+      x,
+      y,
+      rotate,
+      scale,
+      zIndex,
+      opacity,
+      pointerEvents: "auto",
+    };
+  };
+
+  return (
+    <div className="min-h-screen bg-paper-grid text-retroBlack selection:bg-retroOrange selection:text-white flex flex-col justify-between overflow-x-hidden relative">
+      <main className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-8 pb-14 flex flex-col items-center">
+        {/* Curved Arc Showcase */}
+        <div className="relative w-full max-w-5xl h-[270px] sm:h-[330px] md:h-[370px] flex items-center justify-center overflow-visible select-none my-1 sm:my-2">
+          <div
+            className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-72 h-72 rounded-full bg-retroSky/70 blur-3xl pointer-events-none"
+            aria-hidden="true"
+          />
+
+          <div className="relative w-full h-full flex items-center justify-center">
+            {MAGAZINES.map((mag, idx) => {
+              const diff = (idx - activeIndex) % MAGAZINES.length;
+              const normalizedDiff =
+                diff > MAGAZINES.length / 2
+                  ? diff - MAGAZINES.length
+                  : diff < -MAGAZINES.length / 2
+                    ? diff + MAGAZINES.length
+                    : diff;
+              const isActive = normalizedDiff === 0;
+              const transform = getCardTransform(idx);
+
+              return (
+                <motion.div
+                  key={mag.id}
+                  animate={transform}
+                  transition={{
+                    type: "spring",
+                    stiffness: 280,
+                    damping: 28,
+                    mass: 0.6,
+                  }}
+                  className="absolute origin-bottom will-change-transform"
+                  style={{ zIndex: transform.zIndex }}
                 >
-                  {/* Tactical 3D Book Spine Depth */}
-                  <div className="absolute inset-y-0 left-0 w-3.5 bg-gradient-to-r from-black/50 via-black/20 to-transparent pointer-events-none z-10" />
-
-                  {/* Cover Image */}
-                  <img
-                    src={mag.image.url}
-                    alt={mag.title}
-                    className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover/card:scale-[1.04] group-hover/card:-rotate-1"
+                  <ArcMagazineCard
+                    mag={mag}
+                    isActive={isActive}
+                    onClick={() => {
+                      if (isActive) {
+                        window.open(
+                          mag.bookLink,
+                          "_blank",
+                          "noopener,noreferrer",
+                        );
+                      } else {
+                        setActiveIndex(idx);
+                      }
+                    }}
                   />
+                </motion.div>
+              );
+            })}
+          </div>
+        </div>
 
-                  {/* Tactile Page-Curl Corner */}
-                  <div className="absolute bottom-0 right-0 w-8 h-8 pointer-events-none z-20 overflow-hidden">
-                    <div className="absolute bottom-0 right-0 w-0 h-0 border-solid border-t-[20px] border-l-[20px] border-r-0 border-b-0 border-t-transparent border-l-black/40 group-hover/card:border-t-[28px] group-hover/card:border-l-[28px] transition-all duration-300 ease-out" />
-                    <div className="absolute bottom-0 right-0 w-0 h-0 border-solid border-b-[20px] border-r-[20px] border-t-0 border-l-0 border-b-black border-r-black/80 shadow-[-2px_-2px_4px_rgba(0,0,0,0.3)] group-hover/card:border-b-[28px] group-hover/card:border-r-[28px] transition-all duration-300 ease-out" />
-                  </div>
+        {/* Display Title */}
+        <div className="text-center mt-4 mb-2 sm:mt-6 sm:mb-3 select-none max-w-4xl mx-auto">
+          <h1 className="font-black uppercase text-retroBlack tracking-[-0.03em] leading-[0.9] text-4xl sm:text-6xl md:text-7xl lg:text-[84px]">
+            TEJAS
+          </h1>
 
-                  {/* Shimmer Light Sweep */}
-                  <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/30 to-transparent -translate-x-full group-hover/card:translate-x-full transition-transform duration-1000 ease-in-out pointer-events-none" />
-                </div>
+          <p className="mt-2 font-mono text-xs sm:text-sm font-bold text-retroBlack/70 uppercase tracking-[0.14em]">
+            Click any magazine in the arc to focus · Click active card to launch
+            reader
+          </p>
+        </div>
 
-                {/* Volume Badge + Title */}
-                <div className="flex items-center gap-2 mb-2">
-                  <span className="bg-black text-white font-black text-[11px] px-2.5 py-0.5 rounded-md border-2 border-black shadow-brutal-sm uppercase tracking-wider select-none shrink-0">
-                    {volLabel}
-                  </span>
-                  <h3 className="font-black text-2xl text-black leading-tight">
-                    {mag.title}
-                  </h3>
-                </div>
+        {/* Bottom Control & Active Edition Bar */}
+        <div
+          className={`w-full max-w-4xl mx-auto my-3 sm:my-5 p-4 sm:p-5 ${
+            activeMag.cardBg || "bg-retroCitrus"
+          } border-3 border-black rounded-2xl shadow-brutal-lg flex flex-col sm:flex-row items-center justify-between gap-4 transition-colors duration-300`}
+        >
+          <button
+            type="button"
+            onClick={handlePrev}
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 font-mono text-xs font-black uppercase tracking-[0.16em] text-retroBlack bg-retroWhite hover:bg-retroSky px-3.5 py-2 rounded-xl border-3 border-black shadow-brutal-sm btn-brutal-press cursor-pointer"
+            aria-label="Previous edition"
+          >
+            <ChevronLeft className="w-4 h-4 text-retroNavy" />
+            <span>PREV</span>
+          </button>
 
-                {/* Description */}
-                <p className="font-bold text-xs text-black/90 leading-relaxed mb-4">
-                  {mag.smallDescription}
-                </p>
-              </div>
-
-              {/* Read Flipbook Button */}
-              <div className="pt-3 border-t-3 border-black">
-                <a
-                  href={mag.bookLink}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="block group/btn"
-                >
-                  <Button
-                    variant="dark"
-                    size="sm"
-                    className="w-full justify-center"
-                  >
-                    <span>Read Flipbook</span>
-                  </Button>
-                </a>
+          <div className="flex flex-col sm:flex-row items-center gap-3 sm:gap-6 text-center sm:text-left">
+            <div>
+              <div className="font-sans font-black text-lg sm:text-xl text-retroBlack uppercase tracking-tight">
+                {activeMag.title}
               </div>
             </div>
-          );
-        })}
-      </div>
+
+            <a
+              href={activeMag.bookLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 bg-retroOrange hover:bg-retroNavy text-white font-mono text-xs font-black uppercase tracking-[0.14em] px-5 py-2.5 rounded-xl border-3 border-black shadow-brutal btn-brutal-press cursor-pointer"
+            >
+              <BookOpen className="w-4 h-4" />
+              <span>LAUNCH FLIPBOOK</span>
+              <ArrowUpRight className="w-3.5 h-3.5" />
+            </a>
+          </div>
+
+          <button
+            type="button"
+            onClick={handleNext}
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 font-mono text-xs font-black uppercase tracking-[0.16em] text-retroBlack bg-retroWhite hover:bg-retroSky px-3.5 py-2 rounded-xl border-3 border-black shadow-brutal-sm btn-brutal-press cursor-pointer"
+            aria-label="Next edition"
+          >
+            <span>NEXT</span>
+            <ChevronRight className="w-4 h-4 text-retroNavy" />
+          </button>
+        </div>
+      </main>
     </div>
   );
 }
