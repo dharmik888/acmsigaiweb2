@@ -3,12 +3,7 @@ import { Link, useSearchParams } from "react-router-dom";
 import { eventsData } from "../data/eventsData";
 import { SectionHeader } from "../components/ui/SectionHeader";
 import SemesterChapter from "../components/ui/SemesterIllustration";
-import {
-  motion,
-  useScroll,
-  useTransform,
-  AnimatePresence,
-} from "framer-motion";
+import { motion, useScroll, useTransform } from "framer-motion";
 
 const TYPE_COLORS = {
   Event: "bg-retroOrange",
@@ -61,7 +56,7 @@ function getMonthFromDate(dateStr) {
 
 const MapPinIcon = () => (
   <svg
-    className="w-3.5 h-3.5 inline-block mr-1 opacity-80"
+    className="w-3.5 h-3.5 inline-block mr-1 opacity-80 shrink-0"
     fill="none"
     viewBox="0 0 24 24"
     strokeWidth="2"
@@ -82,7 +77,7 @@ const MapPinIcon = () => (
 
 const UsersIcon = () => (
   <svg
-    className="w-3.5 h-3.5 inline-block mr-1 opacity-80"
+    className="w-3.5 h-3.5 inline-block mr-1 opacity-80 shrink-0"
     fill="none"
     viewBox="0 0 24 24"
     strokeWidth="2"
@@ -98,7 +93,7 @@ const UsersIcon = () => (
 
 const BuildingIcon = () => (
   <svg
-    className="w-3.5 h-3.5 inline-block mr-1 opacity-80"
+    className="w-3.5 h-3.5 inline-block mr-1 opacity-80 shrink-0"
     fill="none"
     viewBox="0 0 24 24"
     strokeWidth="2"
@@ -112,120 +107,7 @@ const BuildingIcon = () => (
   </svg>
 );
 
-function EventCard({ event, index, isActive, selectedAcademicYear }) {
-  const cardRef = useRef(null);
-
-  const { scrollYProgress } = useScroll({
-    target: cardRef,
-    offset: ["start start", "end start"],
-  });
-
-  const exitY = useTransform(scrollYProgress, [0, 1], [0, -30]);
-  const exitOpacity = useTransform(scrollYProgress, [0, 1], [1, 0.4]);
-  const exitScale = useTransform(scrollYProgress, [0, 1], [1, 0.96]);
-
-  const cardColor = TYPE_COLORS[event.type] || "bg-retroOrange";
-
-  return (
-    <motion.div
-      ref={cardRef}
-      style={{ y: exitY, opacity: exitOpacity, scale: exitScale }}
-      className="h-full"
-    >
-      <motion.div
-        initial={{ opacity: 0, y: 25, scale: 0.97 }}
-        whileInView={{ opacity: 1, y: 0, scale: 1 }}
-        viewport={{ once: false, amount: 0.1 }}
-        transition={{
-          duration: 0.4,
-          delay: Math.min(index, 6) * 0.08,
-          ease: "easeOut",
-        }}
-        className="h-full"
-      >
-        <motion.div
-          data-id={event.eventId}
-          className="event-card group flex flex-col bg-white border-[1.5px] border-black rounded-2xl overflow-hidden h-full"
-          animate={{
-            scale: isActive ? 1.02 : 1,
-            y: isActive ? -4 : 0,
-            boxShadow: isActive
-              ? "6px 6px 0px 0px rgba(0,0,0,1)"
-              : "3px 3px 0px 0px rgba(0,0,0,1)",
-          }}
-          transition={{ duration: 0.25, ease: "easeOut" }}
-          whileHover={{
-            scale: 1.02,
-            y: -4,
-            boxShadow: "6px 6px 0px 0px rgba(0,0,0,1)",
-          }}
-        >
-          <div
-            className={`p-3.5 border-b-[1.5px] border-black flex justify-between items-center ${cardColor}`}
-          >
-            <div className="flex gap-2 items-center">
-              <span className="inline-block bg-white text-black font-semibold text-[11px] uppercase border-[1.5px] border-black px-2.5 py-0.5 rounded-full shadow-[1.5px_1.5px_0px_0px_rgba(0,0,0,1)] -rotate-1">
-                {event.type}
-              </span>
-              {event.status === "Upcoming" && (
-                <span className="inline-block bg-[#ff4d4f] text-white font-bold text-[10px] uppercase border-[1.5px] border-black px-2 py-0.5 rounded-full shadow-[1.5px_1.5px_0px_0px_rgba(0,0,0,1)] -rotate-2">
-                  Upcoming
-                </span>
-              )}
-            </div>
-            <span className="font-mono text-[11px] bg-black text-white px-2.5 py-0.5 rounded-md border border-black shadow-[1.5px_1.5px_0px_0px_rgba(0,0,0,1)]">
-              {event.date}
-            </span>
-          </div>
-
-          <div className="p-5 flex-grow flex flex-col bg-[#fdfbf7]">
-            <h4 className="text-lg font-bold tracking-tight leading-snug mb-3 text-black">
-              {event.title}
-            </h4>
-
-            {event.shortDescription && (
-              <p className="text-xs text-black/70 font-normal leading-relaxed mb-5 border-l-2 border-retroCitrus pl-3 py-0.5">
-                {event.shortDescription}
-              </p>
-            )}
-
-            <div className="mt-auto flex flex-wrap gap-2 text-[11px]">
-              {event.mode && (
-                <span className="flex items-center font-medium border border-black px-2.5 py-1 rounded-md bg-white shadow-[1.5px_1.5px_0px_0px_rgba(0,0,0,1)]">
-                  <MapPinIcon /> {event.mode}
-                </span>
-              )}
-              {event.participants && (
-                <span className="flex items-center font-medium border border-black px-2.5 py-1 rounded-md bg-retroCitrus shadow-[1.5px_1.5px_0px_0px_rgba(0,0,0,1)]">
-                  <UsersIcon /> {event.participants}
-                </span>
-              )}
-              {event.venue && event.venue !== "N/A" && (
-                <span className="flex items-center font-medium border border-black px-2.5 py-1 rounded-md bg-retroSky shadow-[1.5px_1.5px_0px_0px_rgba(0,0,0,1)]">
-                  <BuildingIcon /> {event.venue}
-                </span>
-              )}
-            </div>
-          </div>
-
-          <div className="p-3 border-t-[1.5px] border-black bg-white flex justify-end items-center">
-            <Link
-              to={`/events/${event.eventId}?year=${encodeURIComponent(selectedAcademicYear)}`}
-              className="bg-retroSky text-black font-semibold text-xs uppercase px-5 py-2 rounded-lg border-[1.5px] border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-none transition-all flex items-center gap-2 group/btn"
-            >
-              <span>Details</span>
-              <span className="text-sm leading-none group-hover/btn:translate-x-1 transition-transform">
-                →
-              </span>
-            </Link>
-          </div>
-        </motion.div>
-      </motion.div>
-    </motion.div>
-  );
-}
-
-function FeaturedEventCard({ event, index, isActive, selectedAcademicYear }) {
+function EventCard({ event, isActive, selectedAcademicYear }) {
   const cardRef = useRef(null);
   const [imgError, setImgError] = useState(false);
 
@@ -241,11 +123,16 @@ function FeaturedEventCard({ event, index, isActive, selectedAcademicYear }) {
   const exitY = useTransform(scrollYProgress, [0.8, 1], [0, -30]);
   const exitOpacity = useTransform(scrollYProgress, [0.8, 1], [1, 0.3]);
 
+  const cardColor = TYPE_COLORS[event.type] || "bg-retroOrange";
+  const galleryCount = Array.from(
+    new Set([event.image, ...(event.gallery || [])].filter(Boolean)),
+  ).length;
+
   return (
     <motion.div
       ref={cardRef}
       style={{ y: exitY, opacity: exitOpacity }}
-      className="col-span-1 md:col-span-2 lg:col-span-3 w-full mb-12 mt-6 relative"
+      className="w-full relative"
     >
       <motion.div
         initial={{ opacity: 0, y: 35 }}
@@ -256,51 +143,109 @@ function FeaturedEventCard({ event, index, isActive, selectedAcademicYear }) {
       >
         <div
           data-id={event.eventId}
-          className="event-card relative bg-white border-[3px] border-black rounded-3xl overflow-hidden shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] transition-all duration-300 hover:shadow-[10px_10px_0px_0px_rgba(0,0,0,1)] group"
+          className={`event-card relative bg-white border-[3px] border-black rounded-3xl overflow-hidden transition-all duration-300 group ${isActive
+            ? "shadow-[10px_10px_0px_0px_rgba(0,0,0,1)] -translate-y-0.5"
+            : "shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] hover:shadow-[10px_10px_0px_0px_rgba(0,0,0,1)]"
+            }`}
         >
           {/* Subtle paper grid pattern */}
           <div className="absolute inset-0 bg-paper-grid opacity-20 pointer-events-none" />
 
           <div className="relative z-10 grid grid-cols-1 md:grid-cols-12 gap-0 items-stretch">
-            {/* LEFT: Event Image Container (Light retro background, uncropped natural proportions) */}
-            <div className="md:col-span-7 lg:col-span-7 bg-[#f8fafc] border-b-[3px] md:border-b-0 md:border-r-[3px] border-black flex items-center justify-center p-4 sm:p-6 md:p-8 relative group/img">
+            {/* LEFT: Event Image Container */}
+            <div className="md:col-span-6 lg:col-span-7 bg-[#f8fafc] border-b-[3px] md:border-b-0 md:border-r-[3px] border-black flex items-center justify-center p-4 sm:p-6 md:p-8 relative group/img min-h-[260px] md:min-h-[360px]">
               {event.image && !imgError ? (
                 <div className="w-full flex items-center justify-center">
                   <img
                     src={event.image}
                     alt={event.title}
                     onError={() => setImgError(true)}
-                    className="w-auto h-auto max-w-full max-h-[380px] md:max-h-[440px] object-contain rounded-xl border-2 border-black/80 shadow-[3px_3px_0px_0px_rgba(0,0,0,0.8)] transition-transform duration-300 group-hover/img:scale-[1.01]"
+                    className="w-auto h-auto max-w-full max-h-[340px] md:max-h-[420px] object-contain rounded-xl border-2 border-black/80 shadow-[3px_3px_0px_0px_rgba(0,0,0,0.8)] transition-transform duration-300 group-hover/img:scale-[1.01]"
                   />
                 </div>
               ) : (
-                <div className="w-full h-48 flex items-center justify-center font-mono text-xs text-black/50">
-                  NO IMAGE AVAILABLE
+                <div
+                  className={`w-full h-56 md:h-72 rounded-2xl border-2 border-dashed border-black/40 ${cardColor}/25 flex flex-col items-center justify-center text-center p-6`}
+                >
+                  <span className="font-black text-lg uppercase tracking-wider text-black/60">
+                    {event.type}
+                  </span>
+                  <span className="font-mono text-xs text-black/50 mt-1">
+                    {event.date || "Photo coming soon"}
+                  </span>
                 </div>
+              )}
+
+              {galleryCount > 0 && (
+                <span className="absolute bottom-4 right-4 bg-white text-black font-mono text-[11px] font-bold px-2.5 py-1 rounded-md border-[1.5px] border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
+                  {galleryCount} {galleryCount === 1 ? "PHOTO" : "PHOTOS"}
+                </span>
               )}
             </div>
 
-            {/* RIGHT: Event Name & Details Button */}
-            <div className="md:col-span-5 lg:col-span-5 bg-[#fdfbf7] p-6 sm:p-8 md:p-10 flex flex-col justify-between items-start">
-              {/* Event Title */}
-              <div className="w-full my-auto py-4">
-                {event.status === "Upcoming" && (
-                  <span className="inline-block bg-[#ff4d4f] text-white font-bold text-xs uppercase border-[1.5px] border-black px-3 py-1 rounded-full shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] mb-4 -rotate-2">
-                    Upcoming
+            {/* RIGHT: Event Summary & More Details Link */}
+            <div className="md:col-span-6 lg:col-span-5 bg-[#fdfbf7] p-6 sm:p-8 flex flex-col justify-between items-start">
+              {/* Top Badges */}
+              <div className="w-full flex flex-wrap items-center justify-between gap-2 mb-4">
+                <div className="flex flex-wrap gap-2 items-center">
+                  <span
+                    className={`inline-block ${cardColor} text-black font-bold text-[11px] uppercase border-[1.5px] border-black px-3 py-0.5 rounded-full shadow-[1.5px_1.5px_0px_0px_rgba(0,0,0,1)] -rotate-1`}
+                  >
+                    {event.type}
+                  </span>
+                  {event.status === "Upcoming" && (
+                    <span className="inline-block bg-[#ff4d4f] text-white font-bold text-[10px] uppercase border-[1.5px] border-black px-2.5 py-0.5 rounded-full shadow-[1.5px_1.5px_0px_0px_rgba(0,0,0,1)] -rotate-2">
+                      Upcoming
+                    </span>
+                  )}
+                </div>
+
+                {event.date && (
+                  <span className="font-mono text-[11px] bg-black text-white px-2.5 py-1 rounded-md border border-black shadow-[1.5px_1.5px_0px_0px_rgba(0,0,0,1)]">
+                    {event.date}
                   </span>
                 )}
-                <h4 className="text-xl sm:text-2xl md:text-3xl font-black text-black uppercase tracking-tight leading-snug">
-                  {event.title}
-                </h4>
               </div>
 
-              {/* Details Action Button */}
-              <div className="pt-6 mt-auto w-full flex justify-start">
+              {/* Title & Summary */}
+              <div className="w-full my-auto py-2">
+                <h4 className="text-xl sm:text-2xl lg:text-3xl font-black text-black uppercase tracking-tight leading-snug mb-3">
+                  {event.title}
+                </h4>
+
+                {(event.shortDescription || event.description) && (
+                  <p className="text-sm text-black/75 font-normal leading-relaxed mb-5 border-l-[3px] border-retroCitrus pl-3.5 py-0.5">
+                    {event.shortDescription || event.description}
+                  </p>
+                )}
+
+                {/* Quick Meta Badges */}
+                <div className="flex flex-wrap gap-2 text-[11px]">
+                  {event.mode && (
+                    <span className="flex items-center font-medium border border-black px-2.5 py-1 rounded-md bg-white shadow-[1.5px_1.5px_0px_0px_rgba(0,0,0,1)]">
+                      <MapPinIcon /> {event.mode}
+                    </span>
+                  )}
+                  {event.participants && (
+                    <span className="flex items-center font-medium border border-black px-2.5 py-1 rounded-md bg-retroCitrus shadow-[1.5px_1.5px_0px_0px_rgba(0,0,0,1)]">
+                      <UsersIcon /> {event.participants}
+                    </span>
+                  )}
+                  {event.venue && event.venue !== "N/A" && (
+                    <span className="flex items-center font-medium border border-black px-2.5 py-1 rounded-md bg-retroSky shadow-[1.5px_1.5px_0px_0px_rgba(0,0,0,1)]">
+                      <BuildingIcon /> {event.venue}
+                    </span>
+                  )}
+                </div>
+              </div>
+
+              {/* More Details Link -> EventDetails.jsx */}
+              <div className="pt-6 mt-4 w-full flex justify-start border-t border-black/15">
                 <Link
                   to={`/events/${event.eventId}?year=${encodeURIComponent(selectedAcademicYear)}`}
-                  className="bg-retroSky text-black font-semibold text-xs uppercase px-5 py-2.5 rounded-lg border-[1.5px] border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-none transition-all flex items-center gap-2 group/btn"
+                  className="bg-retroSky text-black font-bold text-xs uppercase px-5 py-2.5 rounded-lg border-[2px] border-black shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-none transition-all flex items-center gap-2 group/btn"
                 >
-                  <span>Details</span>
+                  <span>More Details</span>
                   <span className="text-sm leading-none group-hover/btn:translate-x-1 transition-transform">
                     →
                   </span>
@@ -316,19 +261,24 @@ function FeaturedEventCard({ event, index, isActive, selectedAcademicYear }) {
 
 const CAROUSEL_IMAGES = [
   "/assests/event_2.webp",
-  "/assests/event_4.webp",
   "/assests/event_5.webp",
   "/assests/event_7.webp",
   "/assests/event_8.webp",
-  "/assests/event_9.webp",
   "/assests/event_10.webp",
   "/assests/event_11.webp",
   "/assests/event_12.webp",
   "/assests/event_14.webp",
+  "/event_images/multicon1.png",
   "/assests/new_highlights/Technologia 2.0/IMG-20260818-WA0002.webp",
   "/assests/new_highlights/AI Crime Lab/IMG_1376.webp",
   "/assests/new_highlights/Technologia 2.0/IMG-20260818-WA0006.webp",
   "/assests/new_highlights/Technologia 2.0/IMG-20260818-WA0008.webp",
+  "/assests/new_highlights/Zephyr 2025/zephyr_2025_1.webp",
+  "/assests/new_highlights/Zephyr 2025/zephyr_2025_2.webp",
+  "/assests/new_highlights/Zephyr 2025/zephyr_2025_3.webp",
+
+
+
   "/assests/new_highlights/Technologia 2.0/IMG-20260818-WA0007.webp",
 ];
 
@@ -542,7 +492,6 @@ export default function Events() {
 
   const [activeCardId, setActiveCardId] = useState(null);
 
-  // Adjusted for new structure
   const { activeYear, activeMonth } = useMemo(() => {
     if (!activeCardId) {
       return {
@@ -676,78 +625,56 @@ export default function Events() {
             className="flex-1 w-full min-w-0 pb-12 relative"
             ref={containerRef}
           >
-            {eventsStructure.map((acYearData, yIdx) => {
-              const isActiveYear = activeYear === acYearData.academicYear;
+            {eventsStructure.map((acYearData) => (
+              <div key={acYearData.academicYear} className="relative">
+                {acYearData.semesters.map((sem) => (
+                  <div
+                    key={sem.semester}
+                    className="mb-24 relative last:mb-0"
+                  >
+                    {/* Timeline Marker for Semester Chapter */}
+                    <div className="absolute top-10 -left-[36px] md:-left-[44px] lg:-left-[60px] z-10 flex items-center justify-center w-6 h-6">
+                      <motion.div className="rounded-full transition-all duration-300 w-4 h-4 border-[2.5px] border-black bg-white shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]" />
+                    </div>
 
-              return (
-                <div key={acYearData.academicYear} className="relative">
-                  {acYearData.semesters.map((sem, sIdx) => {
-                    const globalIndex = yIdx * 2 + sIdx;
-                    return (
-                      <div
-                        key={sem.semester}
-                        className="mb-24 relative last:mb-0"
-                      >
-                        {/* Timeline Marker for Semester Chapter */}
-                        <div className="absolute top-10 -left-[36px] md:-left-[44px] lg:-left-[60px] z-10 flex items-center justify-center w-6 h-6">
-                          <motion.div
-                            className={`rounded-full transition-all duration-300 w-4 h-4 border-[2.5px] border-black bg-white shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]`}
-                          />
-                        </div>
+                    <SemesterChapter
+                      academicYear={acYearData.academicYear}
+                      semester={sem}
+                    />
 
-                        <SemesterChapter
-                          academicYear={acYearData.academicYear}
-                          semester={sem}
-                        />
+                    <div className="space-y-12 mt-12 pl-2 md:pl-6">
+                      {sem.months.map(({ month, events }) => {
+                        const isActiveMonth =
+                          activeYear === acYearData.academicYear &&
+                          activeMonth === month;
 
-                        <div className="space-y-12 mt-12 pl-2 md:pl-6">
-                          {sem.months.map(({ month, events }) => {
-                            const isActiveMonth =
-                              activeYear === acYearData.academicYear &&
-                              activeMonth === month;
+                        return (
+                          <div key={month} className="relative">
+                            <MonthMarker
+                              month={month}
+                              isActive={isActiveMonth}
+                            />
 
-                            return (
-                              <div key={month} className="relative">
-                                <MonthMarker
-                                  month={month}
-                                  isActive={isActiveMonth}
+                            <div className="flex flex-col gap-8">
+                              {events.map((event) => (
+                                <EventCard
+                                  key={event.eventId}
+                                  event={event}
+                                  isActive={
+                                    activeCardId === String(event.eventId)
+                                  }
+                                  selectedAcademicYear={selectedAcademicYear}
                                 />
-
-                                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                                  {events.map((event, index) =>
-                                    event.featured ? (
-                                      <FeaturedEventCard
-                                        key={event.eventId}
-                                        event={event}
-                                        index={index}
-                                        isActive={
-                                          activeCardId === String(event.eventId)
-                                        }
-                                        selectedAcademicYear={selectedAcademicYear}
-                                      />
-                                    ) : (
-                                      <EventCard
-                                        key={event.eventId}
-                                        event={event}
-                                        index={index}
-                                        isActive={
-                                          activeCardId === String(event.eventId)
-                                        }
-                                        selectedAcademicYear={selectedAcademicYear}
-                                      />
-                                    ),
-                                  )}
-                                </div>
-                              </div>
-                            );
-                          })}
-                        </div>
-                      </div>
-                    );
-                  })}
-                </div>
-              );
-            })}
+                              ))}
+                            </div>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            ))}
           </div>
         </div>
       </section>

@@ -9,7 +9,7 @@ import PratikImg from "../assets/Pratik.png";
 import Anand from "../assets/Anand.png";
 
 // Core Team Images
-import pranavImg from "../assets/Pranav.webp";
+import pranavImg from "../assets/pranav.png";
 import vipulImg from "../assets/Vipul.webp";
 import adityaImg from "../assets/Aditya.webp";
 import mahekImg from "../assets/MahekChaplot.webp";
@@ -50,7 +50,7 @@ export const facultyMembers = [
   },
   {
     id: "pratik-dave",
-    name: "Mr. Pratik Dava",
+    name: "Mr. Pratik Dave",
     position: "Assistant Professor",
     badgeTag: "FACULTY IN-CHARGE",
     accent: "bg-retroSky",

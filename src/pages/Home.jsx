@@ -110,9 +110,8 @@ const PillButton = ({
 }) => (
   <Link
     to={to}
-    className={`group inline-flex items-center gap-2 ${
-      solid ? color : "bg-white hover:bg-slate-100"
-    } ${textClass} font-black uppercase text-sm px-7 py-3.5 border-3 border-black rounded-full btn-brutal-press`}
+    className={`group inline-flex items-center gap-2 ${solid ? color : "bg-white hover:bg-slate-100"
+      } ${textClass} font-black uppercase text-sm px-7 py-3.5 border-3 border-black rounded-full btn-brutal-press`}
   >
     {children}
     <ArrowRight
@@ -290,10 +289,25 @@ function useTypewriterCycle(
 
 /* ================= EVENT HIGHLIGHTS CAROUSEL ================= */
 const HOME_CAROUSEL_IMAGES = [
+  "/assests/event_2.webp",
+  "/assests/event_5.webp",
+  "/assests/event_7.webp",
+  "/assests/event_8.webp",
+  "/assests/event_10.webp",
+  "/assests/event_11.webp",
+  "/assests/event_12.webp",
+  "/assests/event_14.webp",
+  "/event_images/multicon1.png",
   "/assests/new_highlights/Technologia 2.0/IMG-20260818-WA0002.webp",
   "/assests/new_highlights/AI Crime Lab/IMG_1376.webp",
   "/assests/new_highlights/Technologia 2.0/IMG-20260818-WA0006.webp",
   "/assests/new_highlights/Technologia 2.0/IMG-20260818-WA0008.webp",
+  "/assests/new_highlights/Zephyr 2025/zephyr_2025_1.webp",
+  "/assests/new_highlights/Zephyr 2025/zephyr_2025_2.webp",
+  "/assests/new_highlights/Zephyr 2025/zephyr_2025_3.webp",
+
+
+
   "/assests/new_highlights/Technologia 2.0/IMG-20260818-WA0007.webp",
 ];
 
@@ -395,11 +409,10 @@ export default function Home() {
                 return (
                   <div
                     key={idx}
-                    className={`absolute ${item.pos} transition-all duration-500 cubic-bezier(0.34, 1.56, 0.64, 1) pointer-events-auto ${
-                      isHeroHovered
+                    className={`absolute ${item.pos} transition-all duration-500 cubic-bezier(0.34, 1.56, 0.64, 1) pointer-events-auto ${isHeroHovered
                         ? `opacity-100 ${item.transformHover}`
                         : "opacity-0 scale-50 translate-x-0 translate-y-0"
-                    }`}
+                      }`}
                     style={{
                       transitionDelay: isHeroHovered ? `${idx * 25}ms` : "0ms",
                     }}
